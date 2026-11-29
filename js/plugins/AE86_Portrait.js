@@ -54,8 +54,21 @@
     /** 锁定/解锁自动立绘 */
     AE.lockPortrait = function (on) {
         this._portraitLock = !!on;
-        if (on) this.clearPortrait();
-    };
+        if (on) {
+            this._portraitName = "";
+            // 改 target 而不是当前值（update 每帧会覆盖 _opacity）
+            try {
+                const pic = $gameScreen.picture(PICTURE_ID);
+                if (pic) {
+                    pic._targetOpacity = 0;
+                    pic._opacity = 0;
+                    pic._duration = 0;
+                }
+            } catch (e) {
+                /* 静默 */
+            }
+        }
+    };;;;
 
     /** 当前立绘名 */
     AE.portrait = function () {
