@@ -49,6 +49,13 @@
 
     AE._portraitName = "";
     AE._portraitSide = "right";
+    AE._portraitLock = false;   // true 时禁用自动立绘（CG 演出时用）
+
+    /** 锁定/解锁自动立绘 */
+    AE.lockPortrait = function (on) {
+        this._portraitLock = !!on;
+        if (on) this.clearPortrait();
+    };
 
     /** 当前立绘名 */
     AE.portrait = function () {
@@ -95,6 +102,7 @@
             // 需要清的时候用 AE86.clearPortrait()。
             return;
         }
+        if (this._portraitLock) return;
         const def = DEFAULTS[speaker];
         if (!def) {
             // 没有立绘的说话人：保持当前立绘

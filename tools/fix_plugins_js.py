@@ -1,4 +1,4 @@
-"""重建 plugins.js 结尾，保证 AE86 三个插件都在且格式正确。"""
+"""重建 plugins.js 结尾：保留全部 AE86 插件，格式合法。"""
 
 import io
 import json
@@ -6,23 +6,36 @@ import re
 
 PATH = "js/plugins.js"
 
+# 所有要保证存在的 AE86 插件（按加载顺序）
+AE86_PLUGINS = [
+    ("AE86_Portrait", "立绘系统：对话时自动显示说话人的立绘"),
+    ("AE86_BattleFigure", "战斗立绘：按 HP 换表情"),
+    ("AE86_DefeatCG", "小怪战败CG"),
+    ("AE86_Systems", "AE86 核心系统：形态切换、束缚、QTE、色情条"),
+]
+
 with io.open(PATH, encoding="utf-8") as f:
     s = f.read()
 
-idx = s.find('{"name": "AE86_Portrait"')
-if idx < 0:
-    idx = s.find('{"name": "AE86_BattleFigure"')
-if idx < 0:
-    raise SystemExit("找不到 AE86 条目")
+# 找到第一个 AE86 插件的位置（从那里往后全部重写）
+idx = None
+for name, _ in AE86_PLUGINS:
+    i = s.find('{"name": "%s"' % name)
+    if i >= 0 and (idx is None or i < idx):
+        idx = i
+if idx is None:
+    # 没有任何 AE86 插件：插到数组末尾
+    idx = s.rfind("]")
 
 head = s[:idx]
-tail = (
-    '{"name": "AE86_Portrait", "status": true, '
-    '"description": "立绘系统：对话时自动显示说话人的立绘", "parameters": {}},\n'
-    '{"name": "AE86_BattleFigure", "status": true, '
-    '"description": "战斗立绘：按 HP 换表情", "parameters": {}}\n'
-    "];\n"
-)
+lines = []
+for i, (name, desc) in enumerate(AE86_PLUGINS):
+    comma = "," if i < len(AE86_PLUGINS) - 1 else ""
+    lines.append(
+        '{"name": "%s", "status": true, "description": "%s", "parameters": {}}%s\n'
+        % (name, desc, comma)
+    )
+tail = "".join(lines) + "];\n"
 
 new = head + tail
 with io.open(PATH, "w", encoding="utf-8", newline="\n") as f:
@@ -30,11 +43,8 @@ with io.open(PATH, "w", encoding="utf-8", newline="\n") as f:
 
 pattern = re.compile(r"var \$plugins\s*=\s*(\[.*\])\s*;", re.S)
 m = pattern.search(new)
-if not m:
-    raise SystemExit("正则没匹配到")
-
 data = json.loads(m.group(1))
-print(f"解析成功，插件 {len(data)} 个")
-for i, pl in enumerate(data):
-    if "AE86" in pl["name"]:
-        print(f"  {i:2d} {pl['name']:<22} {pl['status']}")
+print(f"插件总数 {len(data)}")
+for i, p in enumerate(data):
+    if "AE86" in p["name"]:
+        print(f"  {i:2d} {p['name']:<22} {p['status']}")
