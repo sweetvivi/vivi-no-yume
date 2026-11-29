@@ -88,14 +88,14 @@
     /** 根据说话人自动显示 */
     AE.autoPortrait = function (speaker) {
         if (!speaker) {
-            // 旁白：淡出
-            if (this._portraitName) this.clearPortrait();
+            // 旁白：保留当前立绘（不要清），
+            // 否则「旁白-说话-旁白」的场景会频繁闪烁。
+            // 需要清的时候用 AE86.clearPortrait()。
             return;
         }
         const def = DEFAULTS[speaker];
         if (!def) {
-            // 没有立绘的说话人：不改变当前立绘？
-            // 这里选择保持，避免频繁闪烁
+            // 没有立绘的说话人：保持当前立绘
             return;
         }
         this._portraitSide = LEFT_SIDE.has(speaker) ? "left" : "right";
