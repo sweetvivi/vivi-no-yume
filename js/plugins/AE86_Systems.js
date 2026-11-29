@@ -776,21 +776,21 @@
                     : "";
             let text = "";
             if (/宝箱怪/.test(names)) {
-                text = "被塞回了箱子里。\n盖子合上了。";
+                text = "被塞回了箱子里。\n盖子从外面合上了。\n里面很黑，而且很窄。";
             } else if (/史莱姆|祝·树/.test(names)) {
-                text = "被黏住，拖进了洞窟深处。";
+                text = "被黏住了，一路拖进洞窟深处。\n石子的声音很近。\n它们没有停下来的意思。";
             } else if (/鸦|无人机|侦察机/.test(names)) {
-                text = "被拎起来，带走了。";
+                text = "被拎起来带走了。\n风很大。\n不知道飞了多久。";
             } else if (/机械|蜈蚣|守卫机|哨兵/.test(names)) {
-                text = "被关进了一间没有窗的房间。";
+                text = "被关进了一间没有窗的房间。\n门从外面锁上。\n只有门缝底下一条光。";
             } else if (/影子|雾怪|雕像/.test(names)) {
-                text = "被拖进了数据的缝隙里。";
+                text = "被拖进了数据的缝隙。\n周围的墙一格一格散开。\n然后重新排了一遍。";
             } else if (/群友/.test(names)) {
-                text = "被按住了。\n它们围了上来。";
+                text = "被按住了。\n它们围了上来。\n谁也没有说话。";
             } else if (/修女/.test(names)) {
-                text = "被按在墙上。\n烛光晃了一下。";
+                text = "被按在墙上。\n烛光晃了一下。\n走廊尽头有扇门。";
             } else if (/科学家/.test(names)) {
-                text = "被推进了实验舱。\n舱门合上了。";
+                text = "被推进了实验舱。\n舱门合上了。\n外面传来拧瓶盖的声音。";
             }
             $gameVariables.setValue(CFG.varDefeatText, text);
         } catch (e) {
@@ -807,14 +807,17 @@
         const msg = $gameVariables.value(CFG.varDefeatText);
         if (!msg) return;
         $gameVariables.setValue(CFG.varDefeatText, "");
+        // 靠下显示，带半透明底，不挡 CG
+        const h = 140;
+        const y = Graphics.height - h - 24;
         const win = new Window_Base(
-            new Rectangle(80, Graphics.height / 2 + 40, Graphics.width - 160, 110)
+            new Rectangle(40, y, Graphics.width - 80, h)
         );
-        win.opacity = 0;
+        win.opacity = 160;
         win.contentsOpacity = 255;
         win.contents.fontSize = 20;
-        win.changeTextColor("#c8c0d8");
-        win.drawTextEx(String(msg), 0, 0);
+        win.changeTextColor("#f0e8ff");
+        win.drawTextEx(String(msg), 30, 14);
         this.addChild(win);
     };
 
