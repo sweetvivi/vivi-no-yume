@@ -572,7 +572,9 @@
         },
     };
 
-    window.AE86 = AE86;
+    // 合并到已有命名空间，不要整个覆盖
+    // （AE86_Portrait / AE86_BattleFigure 也挂在 window.AE86 上）
+    window.AE86 = Object.assign(window.AE86 || {}, AE86);
 
     // ------------------------------------------------------------------
     // 形态（ATK 倍率）
