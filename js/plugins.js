@@ -19,5 +19,6 @@ var $plugins =
 {"name": "FadeText", "status": true, "description": "文章がフェードイン、フェードアウトします。", "parameters": {"se": "", "trigger": "isTriggered"}},
 {"name": "OptimizedScrollingText", "status": true, "description": "文章のスクロールの処理落ちを軽減します。", "parameters": {}},
 {"name": "WindowAvoidsPlayer", "status": true, "description": "Prevents the message window from obscuring the player.", "parameters": {"tolerance": "auto", "ignoreMiddle": "false"}},
-{"name": "AE86_Systems", "status": true, "description": "AE86 核心系统：形态切换、束缚、QTE、色情条", "parameters": {}}
+{"name": "AE86_Systems", "status": true, "description": "AE86 核心系统：形态切换、束缚、QTE、色情条", "parameters": {}},
+{"name": "AE86_Portrait", "status": true, "description": "立绘系统：对话时自动显示说话人的立绘", "parameters": {}}
 ];
