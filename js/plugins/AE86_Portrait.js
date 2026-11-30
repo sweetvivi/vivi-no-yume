@@ -87,6 +87,21 @@
         this._show(name, opacity === undefined ? 255 : opacity);
     };
 
+    /** 淡出（不立即消失，避免闪烁） */
+    AE.fadeOutPortrait = function () {
+        try {
+            const pic = $gameScreen.picture(PICTURE_ID);
+            if (pic) {
+                pic._targetOpacity = 0;
+                pic._opacity = Math.max(0, pic._opacity - 255);
+                pic._duration = 0;
+            }
+        } catch (e) {
+            /* 静默 */
+        }
+        this._portraitName = "";
+    };
+
     /** 隐藏 */
     AE.clearPortrait = function () {
         this._portraitName = "";
@@ -140,6 +155,26 @@
             // 静默
         }
         return _command101.apply(this, arguments);
+    };
+
+    // ------------------------------------------------------------------
+    // 对话结束（terminateMessage）时：若事件已结束，清掉立绘
+    // 直接在消息关闭时清会闪（同一事件连续多句 101），
+    // 所以延迟到「解释器空闲」再清。
+    // ------------------------------------------------------------------
+    const _Window_Message_terminateMessage =
+        Window_Message.prototype.terminateMessage;
+    Window_Message.prototype.terminateMessage = function () {
+        _Window_Message_terminateMessage.call(this);
+        try {
+            const interp = $gameMap ? $gameMap._interpreter : null;
+            if (interp && !interp.isRunning()) {
+                // 事件已全部结束：淡出立绘
+                AE.fadeOutPortrait();
+            }
+        } catch (e) {
+            /* 静默 */
+        }
     };
 
     // ------------------------------------------------------------------

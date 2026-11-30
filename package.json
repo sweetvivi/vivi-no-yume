@@ -1,12 +1,12 @@
 {
-    "name": "vivi-no-yume",
+    "name": "rmmz-game",
     "main": "index.html",
+    "chromium-args": "--force-color-profile=srgb",
     "window": {
         "title": "ヴィヴィの夢",
         "width": 816,
         "height": 624,
+        "position": "center",
         "icon": "icon/icon.png"
-    },
-    "chromium-args": "--force-color-profile=srgb",
-    "version": "0.1.0"
+    }
 }
